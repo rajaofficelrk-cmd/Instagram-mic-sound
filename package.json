@@ -1,0 +1,12 @@
+{
+  "name": "loud-mic-booster",
+  "version": "1.0.0",
+  "description": "Web Audio API Loud Mic and Heavy Noise Booster",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.0"
+  }
+}
