@@ -1,96 +1,162 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Loud Return & Voice Control</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RK RAJA XWD — Loud Voice & AI File Controller</title>
   <style>
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+    }
     body {
       margin: 0;
       min-height: 100vh;
-      background: #07070a;
-      color: #fff;
-      font-family: Arial, sans-serif;
+      background: radial-gradient(circle at top, #1a0510 0%, #07070b 65%);
+      color: #ffffff;
+      font-family: 'Segoe UI', Arial, sans-serif;
       display: flex;
       justify-content: center;
       align-items: center;
-      padding: 16px;
+      padding: 14px;
     }
-    .panel {
+    .app-shell {
       width: 100%;
-      max-width: 400px;
-      background: #12121a;
+      max-width: 440px;
+      background: #101018;
       border: 2px solid #ff003c;
-      border-radius: 14px;
-      padding: 20px;
-      box-shadow: 0 0 24px rgba(255, 0, 60, 0.35);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: 0 0 30px rgba(255, 0, 60, 0.35), inset 0 0 18px rgba(157, 0, 255, 0.12);
     }
-    h2 {
-      margin: 0 0 5px;
+    .header {
       text-align: center;
-      color: #ff003c;
-      font-size: 20px;
-      letter-spacing: 0.5px;
-    }
-    .sub {
-      text-align: center;
-      font-size: 12px;
-      color: #a5a5b8;
+      padding-bottom: 12px;
       margin-bottom: 14px;
+      border-bottom: 1px solid rgba(255, 0, 60, 0.35);
     }
-    button {
+    .brand {
+      font-size: 23px;
+      font-weight: 900;
+      letter-spacing: 2px;
+      color: #ff1e56;
+      text-shadow: 0 0 12px rgba(255, 30, 86, 0.65);
+    }
+    .tagline {
+      margin-top: 4px;
+      font-size: 11px;
+      color: #b4b4c8;
+      letter-spacing: 0.6px;
+    }
+    .btn {
       width: 100%;
       padding: 12px;
-      margin: 6px 0;
+      margin: 5px 0;
       border: none;
-      border-radius: 8px;
-      font-size: 14px;
-      font-weight: bold;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
       color: #fff;
       cursor: pointer;
+      transition: transform 0.1s ease, opacity 0.2s ease;
     }
-    button:active { transform: scale(0.97); }
-    .red { background: #ff003c; }
-    .dark { background: #222230; border: 1px solid #ff003c; }
-    .purple { background: #8400ff; }
-    .box {
-      background: #191924;
-      border: 1px solid #2c2c3e;
-      border-radius: 10px;
+    .btn:active {
+      transform: scale(0.97);
+    }
+    .btn-red {
+      background: linear-gradient(90deg, #ff003c, #d4006c);
+    }
+    .btn-dark {
+      background: #1d1d28;
+      border: 1px solid #ff003c;
+    }
+    .btn-purple {
+      background: linear-gradient(90deg, #7b00ff, #b500ff);
+    }
+    .btn-blue {
+      background: linear-gradient(90deg, #0066ff, #00b4ff);
+    }
+    .btn-orange {
+      background: linear-gradient(90deg, #ff5500, #ff9500);
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .card {
+      background: #171722;
+      border: 1px solid #2b2b3d;
+      border-radius: 11px;
       padding: 12px;
       margin: 10px 0;
+    }
+    .card-title {
+      font-size: 12px;
+      font-weight: 800;
+      color: #ff3b6b;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+      letter-spacing: 0.6px;
     }
     .row {
       display: flex;
       justify-content: space-between;
-      font-size: 14px;
-      margin-bottom: 8px;
+      align-items: center;
+      font-size: 13px;
+      margin-bottom: 6px;
     }
-    .val { color: #ff2a5f; font-weight: bold; }
+    .badge {
+      color: #ff2e63;
+      font-weight: 800;
+    }
     input[type="range"] {
       width: 100%;
       accent-color: #ff003c;
+      cursor: pointer;
+    }
+    input[type="file"],
+    textarea,
+    select {
+      width: 100%;
+      background: #0b0b11;
+      color: #ffffff;
+      border: 1px solid #323247;
+      border-radius: 8px;
+      padding: 9px;
+      font-size: 12px;
+      margin-top: 6px;
+    }
+    textarea {
+      min-height: 72px;
+      resize: vertical;
+      font-family: inherit;
     }
     .meter-bg {
       width: 100%;
       height: 12px;
-      background: #0c0c12;
+      background: #0a0a10;
       border-radius: 6px;
       overflow: hidden;
-      border: 1px solid #2f2f42;
+      border: 1px solid #2e2e42;
     }
     .meter-fill {
       height: 100%;
       width: 0%;
-      background: linear-gradient(90deg, #00ff88, #ffaa00, #ff003c);
-      transition: width 0.06s linear;
+      background: linear-gradient(90deg, #00ff88, #ffbb00, #ff003c);
+      transition: width 0.05s linear;
+    }
+    .file-info {
+      margin-top: 6px;
+      font-size: 11px;
+      color: #9ad7ff;
+      word-break: break-word;
     }
     .status {
       margin-top: 12px;
-      padding: 10px;
-      border-radius: 8px;
-      background: #0c0c12;
+      padding: 10px 12px;
+      border-radius: 9px;
+      background: #0a0a10;
       border-left: 4px solid #00ff88;
       color: #00ff88;
       font-size: 12px;
@@ -99,173 +165,431 @@
   </style>
 </head>
 <body>
-  <div class="panel">
-    <h2>LOUD RETURN CONTROLLER</h2>
-    <div class="sub">Self Voice Return • Kam/Zyada • Boost</div>
+  <div class="app-shell">
+    <div class="header">
+      <div class="brand">RK RAJA XWD</div>
+      <div class="tagline">LOUD MIC RETURN • SOUND BOOSTER • AI FILE VOICE</div>
+    </div>
 
-    <button id="startBtn" class="red" onclick="startAll()">START MIC & RETURN</button>
-    <button id="stopBtn" class="dark" onclick="stopAll()" style="display:none;">STOP ALL</button>
+    <button id="startBtn" class="btn btn-red" onclick="startMic()">START LOUD MIC & RETURN</button>
+    <button id="stopBtn" class="btn btn-dark" onclick="stopMic()" style="display:none;">STOP MIC & RETURN</button>
 
-    <div class="box">
+    <div class="card">
       <div class="row">
-        <span>Mic Input Level</span>
-        <span id="levelText" class="val">0%</span>
+        <span>Live Mic Input Level</span>
+        <span id="levelText" class="badge">0%</span>
       </div>
       <div class="meter-bg">
         <div id="levelBar" class="meter-fill"></div>
       </div>
     </div>
 
-    <div class="box">
+    <div class="card">
+      <div class="card-title">Voice & Sound Controls</div>
+
       <div class="row">
-        <span>Voice Boost (Kam / Zyada)</span>
-        <span id="boostText" class="val">25x</span>
+        <span>Loudness / Gain (Kam - Tez)</span>
+        <span id="loudText" class="badge">65x</span>
       </div>
-      <input id="boostSlider" type="range" min="0" max="80" value="25" oninput="applyControls()">
+      <input id="loudSlider" type="range" min="0" max="200" value="65" oninput="applyAudioSettings()" />
+
+      <div class="row" style="margin-top: 10px;">
+        <span>Sharpness / Treble Boost</span>
+        <span id="sharpText" class="badge">+18 dB</span>
+      </div>
+      <input id="sharpSlider" type="range" min="0" max="25" value="18" oninput="applyAudioSettings()" />
+
+      <div class="row" style="margin-top: 10px;">
+        <span>Return Output Volume</span>
+        <span id="retText" class="badge">100%</span>
+      </div>
+      <input id="retSlider" type="range" min="0" max="100" value="100" oninput="applyAudioSettings()" />
+
+      <div class="grid-2" style="margin-top: 10px;">
+        <button id="returnBtn" class="btn btn-dark" onclick="toggleReturn()">RETURN: ON</button>
+        <button id="muteBtn" class="btn btn-dark" onclick="toggleMute()">MUTE: OFF</button>
+      </div>
+      <button id="effectBtn" class="btn btn-purple" onclick="toggleSoundEffect()">SOUND PUNCH EFFECT: ON</button>
     </div>
 
-    <div class="box">
-      <div class="row">
-        <span>Return Volume (Tujhe Sunai De)</span>
-        <span id="returnText" class="val">100%</span>
+    <div class="card">
+      <div class="card-title">AI File & Voice Speaker</div>
+      <div style="font-size: 11px; color: #b4b4c8;">
+        Text/Script file (.txt) ya Audio file (.mp3/.wav) dalein—AI us file ka text bolkar sunayega ya audio boost karke chalayega.
       </div>
-      <input id="returnSlider" type="range" min="0" max="100" value="100" oninput="applyControls()">
+
+      <input id="aiFileInput" type="file" accept=".txt,.md,.csv,.json,audio/*" onchange="handleFileUpload(event)" />
+      <div id="fileInfo" class="file-info">No file selected</div>
+
+      <textarea id="aiScriptBox" placeholder="Yahan file ka text aayega ya aap khud likh sakte hain jo AI bolkar sunayega..."></textarea>
+
+      <div class="row" style="margin-top: 8px;">
+        <span>AI Voice Speed</span>
+        <span id="rateText" class="badge">1.0x</span>
+      </div>
+      <input id="rateSlider" type="range" min="0.6" max="1.8" step="0.1" value="1.0" oninput="updateSpeechLabels()" />
+
+      <div class="row" style="margin-top: 8px;">
+        <span>AI Voice Pitch</span>
+        <span id="pitchText" class="badge">1.0</span>
+      </div>
+      <input id="pitchSlider" type="range" min="0.5" max="1.6" step="0.1" value="1.0" oninput="updateSpeechLabels()" />
+
+      <select id="voiceSelect" aria-label="Select AI Voice"></select>
+
+      <div class="grid-2" style="margin-top: 8px;">
+        <button class="btn btn-blue" onclick="speakAiText()">AI FILE BOLO</button>
+        <button class="btn btn-dark" onclick="stopAiSpeech()">AI STOP</button>
+      </div>
+
+      <audio id="uploadedAudioPlayer" controls style="width: 100%; margin-top: 8px; display: none;"></audio>
     </div>
 
-    <button id="returnBtn" class="dark" onclick="toggleReturn()">RETURN VOICE: ON</button>
-    <button id="muteBtn" class="dark" onclick="toggleMute()">MIC MUTE: OFF</button>
-    <button id="distBtn" class="purple" onclick="toggleDist()">HEAVY EFFECT: OFF</button>
+    <div class="card">
+      <div class="card-title">Extra Noise Triggers</div>
+      <div class="grid-2">
+        <button id="buzzBtn" class="btn btn-orange" onclick="toggleBuzz()">BUZZ NOISE</button>
+        <button id="sirenBtn" class="btn btn-red" onclick="toggleSiren()">LOUD SIREN</button>
+      </div>
+    </div>
 
-    <div id="status" class="status">Status: Ready</div>
+    <div id="status" class="status">Status: RK RAJA XWD Ready</div>
   </div>
 
   <script>
-    let ctx, stream, micSrc, boostGain, returnGain, compNode, distNode, analyser, rafId;
-    let returnOn = true, micMuted = false, distOn = false;
+    let audioCtx = null;
+    let micStream = null;
+    let micSource = null;
+    let analyser = null;
+    let sharpFilter = null;
+    let soundShaper = null;
+    let loudGain = null;
+    let retGain = null;
+    let rafId = null;
 
-    async function ensureCtx() {
-      if (!ctx) {
-        const AC = window.AudioContext || window.webkitAudioContext;
-        ctx = new AC();
-      }
-      if (ctx.state === 'suspended') {
-        await ctx.resume();
-      }
-    }
+    let returnOn = true;
+    let micMuted = false;
+    let soundEffectOn = true;
+
+    let buzzOsc = null;
+    let buzzGain = null;
+    let buzzOn = false;
+
+    let sirenOsc = null;
+    let sirenLfo = null;
+    let sirenGain = null;
+    let sirenOn = false;
+
+    let uploadedAudioSource = null;
 
     function setStatus(msg) {
       document.getElementById('status').innerText = 'Status: ' + msg;
     }
 
-    function makeDistCurve(k = 300) {
-      const n = 44100, curve = new Float32Array(n);
-      for (let i = 0; i < n; i++) {
-        const x = (i * 2) / n - 1;
+    async function ensureAudioCtx() {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AudioContextClass({ latencyHint: 'interactive' });
+      }
+      if (audioCtx.state === 'suspended') {
+        await audioCtx.resume();
+      }
+    }
+
+    function createPunchCurve(amount) {
+      const k = Math.max(10, amount);
+      const samples = 44100;
+      const curve = new Float32Array(samples);
+      for (let i = 0; i < samples; i++) {
+        const x = (i * 2) / samples - 1;
         curve[i] = ((3 + k) * x * 20 * (Math.PI / 180)) / (Math.PI + k * Math.abs(x));
       }
       return curve;
     }
 
-    function applyControls() {
-      const boostVal = parseFloat(document.getElementById('boostSlider').value);
-      const retSliderVal = parseFloat(document.getElementById('returnSlider').value) / 100;
+    function applyAudioSettings() {
+      const loudVal = parseFloat(document.getElementById('loudSlider').value);
+      const sharpVal = parseFloat(document.getElementById('sharpSlider').value);
+      const retVal = parseFloat(document.getElementById('retSlider').value) / 100;
 
-      document.getElementById('boostText').innerText = micMuted ? 'MUTED' : boostVal + 'x';
-      document.getElementById('returnText').innerText = returnOn ? Math.round(retSliderVal * 100) + '%' : 'OFF';
+      document.getElementById('loudText').innerText = micMuted ? 'MUTED' : loudVal + 'x';
+      document.getElementById('sharpText').innerText = '+' + sharpVal + ' dB';
+      document.getElementById('retText').innerText = returnOn ? Math.round(retVal * 100) + '%' : 'OFF';
 
-      if (boostGain) {
-        boostGain.gain.value = micMuted ? 0 : boostVal;
+      if (loudGain) {
+        loudGain.gain.value = micMuted ? 0 : loudVal;
       }
-      if (returnGain) {
-        returnGain.gain.value = returnOn ? retSliderVal : 0;
+      if (sharpFilter) {
+        sharpFilter.gain.value = sharpVal;
+      }
+      if (soundShaper) {
+        soundShaper.curve = soundEffectOn ? createPunchCurve(loudVal * 4) : null;
+      }
+      if (retGain) {
+        retGain.gain.value = returnOn ? retVal : 0;
       }
     }
 
-    function trackLevel() {
+    function updateLevelMeter() {
       if (!analyser) return;
-      const arr = new Uint8Array(analyser.frequencyBinCount);
-      analyser.getByteFrequencyData(arr);
-      let total = 0;
-      for (let i = 0; i < arr.length; i++) total += arr[i];
-      const pct = Math.min(100, Math.round((total / arr.length / 128) * 100));
+      const freqData = new Uint8Array(analyser.frequencyBinCount);
+      analyser.getByteFrequencyData(freqData);
+      let sum = 0;
+      for (let i = 0; i < freqData.length; i++) {
+        sum += freqData[i];
+      }
+      const pct = Math.min(100, Math.round((sum / freqData.length / 128) * 100));
       document.getElementById('levelBar').style.width = pct + '%';
       document.getElementById('levelText').innerText = pct + '%';
-      rafId = requestAnimationFrame(trackLevel);
+      rafId = requestAnimationFrame(updateLevelMeter);
     }
 
-    async function startAll() {
+    async function startMic() {
       try {
-        await ensureCtx();
-        stream = await navigator.mediaDevices.getUserMedia({
+        await ensureAudioCtx();
+        micStream = await navigator.mediaDevices.getUserMedia({
           audio: {
             echoCancellation: false,
             noiseSuppression: false,
-            autoGainControl: false
-          }
+            autoGainControl: false,
+            latency: 0
+          },
+          video: false
         });
 
-        micSrc = ctx.createMediaStreamSource(stream);
-        analyser = ctx.createAnalyser();
+        micSource = audioCtx.createMediaStreamSource(micStream);
+        analyser = audioCtx.createAnalyser();
         analyser.fftSize = 256;
 
-        distNode = ctx.createWaveShaper();
-        distNode.curve = distOn ? makeDistCurve(300) : null;
-        distNode.oversample = '4x';
+        sharpFilter = audioCtx.createBiquadFilter();
+        sharpFilter.type = 'highshelf';
+        sharpFilter.frequency.value = 1600;
 
-        boostGain = ctx.createGain();
-        compNode = ctx.createDynamicsCompressor();
-        compNode.threshold.value = -12;
-        compNode.ratio.value = 10;
+        soundShaper = audioCtx.createWaveShaper();
+        soundShaper.oversample = '2x';
 
-        returnGain = ctx.createGain();
+        loudGain = audioCtx.createGain();
+        retGain = audioCtx.createGain();
 
-        micSrc.connect(analyser);
-        analyser.connect(distNode);
-        distNode.connect(boostGain);
-        boostGain.connect(compNode);
-        compNode.connect(returnGain);
-        returnGain.connect(ctx.destination);
+        micSource.connect(analyser);
+        analyser.connect(sharpFilter);
+        sharpFilter.connect(soundShaper);
+        soundShaper.connect(loudGain);
+        loudGain.connect(retGain);
+        retGain.connect(audioCtx.destination);
 
-        applyControls();
+        applyAudioSettings();
         document.getElementById('startBtn').style.display = 'none';
         document.getElementById('stopBtn').style.display = 'block';
-        setStatus('Live — Bol kar return voice aur slider check karein');
-        trackLevel();
+        setStatus('Mic & Return LIVE — Slider se loudness badhao/ghatao');
+        updateLevelMeter();
       } catch (err) {
-        setStatus('Error: ' + err.message);
+        setStatus('Mic Error: ' + err.message);
       }
     }
 
-    function stopAll() {
-      if (rafId) cancelAnimationFrame(rafId);
-      if (stream) { stream.getTracks().forEach(t => t.stop()); stream = null; }
-      [micSrc, analyser, distNode, boostGain, compNode, returnGain].forEach(n => { if (n) n.disconnect(); });
-      micSrc = analyser = distNode = boostGain = compNode = returnGain = null;
+    function stopMic() {
+      if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+      if (micStream) {
+        micStream.getTracks().forEach((track) => track.stop());
+        micStream = null;
+      }
+      [micSource, analyser, sharpFilter, soundShaper, loudGain, retGain].forEach((node) => {
+        if (node) node.disconnect();
+      });
+      micSource = analyser = sharpFilter = soundShaper = loudGain = retGain = null;
 
       document.getElementById('levelBar').style.width = '0%';
       document.getElementById('levelText').innerText = '0%';
       document.getElementById('startBtn').style.display = 'block';
       document.getElementById('stopBtn').style.display = 'none';
-      setStatus('Stopped');
+      setStatus('Mic & Return STOPPED');
     }
 
     function toggleReturn() {
       returnOn = !returnOn;
-      document.getElementById('returnBtn').innerText = 'RETURN VOICE: ' + (returnOn ? 'ON' : 'OFF');
-      applyControls();
+      document.getElementById('returnBtn').innerText = 'RETURN: ' + (returnOn ? 'ON' : 'OFF');
+      applyAudioSettings();
     }
 
     function toggleMute() {
       micMuted = !micMuted;
-      document.getElementById('muteBtn').innerText = 'MIC MUTE: ' + (micMuted ? 'ON' : 'OFF');
-      applyControls();
+      document.getElementById('muteBtn').innerText = 'MUTE: ' + (micMuted ? 'ON' : 'OFF');
+      applyAudioSettings();
     }
 
-    function toggleDist() {
-      distOn = !distOn;
-      document.getElementById('distBtn').innerText = 'HEAVY EFFECT: ' + (distOn ? 'ON' : 'OFF');
-      if (distNode) distNode.curve = distOn ? makeDistCurve(300) : null;
-      setStatus('Heavy Effect ' + (distOn ? 'ON' : 'OFF'));
+    function toggleSoundEffect() {
+      soundEffectOn = !soundEffectOn;
+      document.getElementById('effectBtn').innerText =
+        'SOUND PUNCH EFFECT: ' + (soundEffectOn ? 'ON' : 'OFF');
+      applyAudioSettings();
+      setStatus('Sound Punch Effect ' + (soundEffectOn ? 'ON' : 'OFF'));
+    }
+
+    function updateSpeechLabels() {
+      document.getElementById('rateText').innerText =
+        parseFloat(document.getElementById('rateSlider').value).toFixed(1) + 'x';
+      document.getElementById('pitchText').innerText =
+        parseFloat(document.getElementById('pitchSlider').value).toFixed(1);
+    }
+
+    function populateVoices() {
+      if (!('speechSynthesis' in window)) return;
+      const select = document.getElementById('voiceSelect');
+      const voices = window.speechSynthesis.getVoices();
+      select.innerHTML = '';
+      voices.forEach((voice, idx) => {
+        const option = document.createElement('option');
+        option.value = idx;
+        option.textContent = `${voice.name} (${voice.lang})`;
+        select.appendChild(option);
+      });
+    }
+
+    if ('speechSynthesis' in window) {
+      populateVoices();
+      window.speechSynthesis.onvoiceschanged = populateVoices;
+    }
+
+    async function handleFileUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+
+      const infoEl = document.getElementById('fileInfo');
+      const audioPlayer = document.getElementById('uploadedAudioPlayer');
+      infoEl.innerText = `Selected: ${file.name} (${Math.round(file.size / 1024)} KB)`;
+
+      if (file.type.startsWith('audio/')) {
+        const url = URL.createObjectURL(file);
+        audioPlayer.src = url;
+        audioPlayer.style.display = 'block';
+        await ensureAudioCtx();
+
+        if (!uploadedAudioSource && audioCtx) {
+          uploadedAudioSource = audioCtx.createMediaElementSource(audioPlayer);
+          const fileGain = audioCtx.createGain();
+          fileGain.gain.value = 2.5;
+          uploadedAudioSource.connect(fileGain);
+          fileGain.connect(audioCtx.destination);
+        }
+        setStatus('Audio file load ho gayi — Play button dabayein');
+      } else {
+        audioPlayer.style.display = 'none';
+        const reader = new FileReader();
+        reader.onload = function (e) {
+          const content = String(e.target.result || '').trim();
+          document.getElementById('aiScriptBox').value = content;
+          setStatus('Text file load ho gayi — "AI FILE BOLO" dabayein');
+        };
+        reader.readAsText(file);
+      }
+    }
+
+    function speakAiText() {
+      const text = document.getElementById('aiScriptBox').value.trim();
+      if (!text) {
+        setStatus('Pehle koi text likhein ya .txt file upload karein');
+        return;
+      }
+      if (!('speechSynthesis' in window)) {
+        setStatus('Is browser mein Speech Synthesis supported nahi hai');
+        return;
+      }
+
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(text);
+      const voices = window.speechSynthesis.getVoices();
+      const selectedIdx = parseInt(document.getElementById('voiceSelect').value, 10);
+      if (voices[selectedIdx]) {
+        utterance.voice = voices[selectedIdx];
+      }
+      utterance.rate = parseFloat(document.getElementById('rateSlider').value) || 1.0;
+      utterance.pitch = parseFloat(document.getElementById('pitchSlider').value) || 1.0;
+      utterance.volume = 1.0;
+
+      utterance.onstart = () => setStatus('AI File Bol Raha Hai...');
+      utterance.onend = () => setStatus('AI Speech Complete');
+      utterance.onerror = (e) => setStatus('Speech Error: ' + e.error);
+
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function stopAiSpeech() {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+      const audioPlayer = document.getElementById('uploadedAudioPlayer');
+      if (audioPlayer && !audioPlayer.paused) {
+        audioPlayer.pause();
+        audioPlayer.currentTime = 0;
+      }
+      setStatus('AI Voice / Audio Stopped');
+    }
+
+    async function toggleBuzz() {
+      await ensureAudioCtx();
+      const btn = document.getElementById('buzzBtn');
+      if (!buzzOn) {
+        buzzOsc = audioCtx.createOscillator();
+        buzzGain = audioCtx.createGain();
+        buzzOsc.type = 'sawtooth';
+        buzzOsc.frequency.value = 140;
+        buzzGain.gain.value = 1.0;
+        buzzOsc.connect(buzzGain);
+        buzzGain.connect(audioCtx.destination);
+        buzzOsc.start();
+        buzzOn = true;
+        btn.innerText = 'STOP BUZZ';
+        setStatus('Buzz Noise ON');
+      } else {
+        if (buzzOsc) { buzzOsc.stop(); buzzOsc.disconnect(); buzzOsc = null; }
+        if (buzzGain) { buzzGain.disconnect(); buzzGain = null; }
+        buzzOn = false;
+        btn.innerText = 'BUZZ NOISE';
+        setStatus('Buzz Noise OFF');
+      }
+    }
+
+    async function toggleSiren() {
+      await ensureAudioCtx();
+      const btn = document.getElementById('sirenBtn');
+      if (!sirenOn) {
+        sirenOsc = audioCtx.createOscillator();
+        sirenLfo = audioCtx.createOscillator();
+        const lfoGain = audioCtx.createGain();
+        sirenGain = audioCtx.createGain();
+
+        sirenOsc.type = 'sawtooth';
+        sirenOsc.frequency.value = 720;
+
+        sirenLfo.type = 'sine';
+        sirenLfo.frequency.value = 3.2;
+        lfoGain.gain.value = 360;
+        sirenGain.gain.value = 0.85;
+
+        sirenLfo.connect(lfoGain);
+        lfoGain.connect(sirenOsc.frequency);
+        sirenOsc.connect(sirenGain);
+        sirenGain.connect(audioCtx.destination);
+
+        sirenOsc.start();
+        sirenLfo.start();
+        sirenOn = true;
+        btn.innerText = 'STOP SIREN';
+        setStatus('Loud Siren ON');
+      } else {
+        [sirenOsc, sirenLfo].forEach((osc) => {
+          if (osc) { osc.stop(); osc.disconnect(); }
+        });
+        if (sirenGain) sirenGain.disconnect();
+        sirenOsc = sirenLfo = sirenGain = null;
+        sirenOn = false;
+        btn.innerText = 'LOUD SIREN';
+        setStatus('Loud Siren OFF');
+      }
     }
   </script>
 </body>
