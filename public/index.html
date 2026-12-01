@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RK RAJA XWD — Fixed Loud Voice & AI</title>
+  <title>RK RAJA XWD — Bass & EQ Mic</title>
   <style>
     * {
       box-sizing: border-box;
@@ -11,7 +11,7 @@
     body {
       margin: 0;
       min-height: 100vh;
-      background: #07070c;
+      background: #060609;
       color: #ffffff;
       font-family: 'Segoe UI', Arial, sans-serif;
       display: flex;
@@ -19,32 +19,32 @@
       align-items: center;
       padding: 14px;
     }
-    .panel {
+    .app {
       width: 100%;
       max-width: 430px;
-      background: #11111a;
-      border: 2px solid #ff003c;
+      background: #101018;
+      border: 2px solid #ff1e00;
       border-radius: 16px;
       padding: 18px;
-      box-shadow: 0 0 28px rgba(255, 0, 60, 0.35);
+      box-shadow: 0 0 28px rgba(255, 30, 0, 0.35);
     }
     .header {
       text-align: center;
-      padding-bottom: 12px;
+      padding-bottom: 10px;
       margin-bottom: 14px;
-      border-bottom: 1px solid rgba(255, 0, 60, 0.35);
+      border-bottom: 1px solid rgba(255, 30, 0, 0.35);
     }
-    .title {
-      font-size: 24px;
+    .brand {
+      font-size: 23px;
       font-weight: 900;
       letter-spacing: 2px;
-      color: #ff1e56;
-      text-shadow: 0 0 12px rgba(255, 30, 86, 0.6);
+      color: #ff2a00;
+      text-shadow: 0 0 12px rgba(255, 42, 0, 0.65);
     }
     .sub {
-      margin-top: 4px;
       font-size: 11px;
-      color: #b4b4c8;
+      color: #b4b4c6;
+      margin-top: 3px;
     }
     .btn {
       width: 100%;
@@ -54,87 +54,64 @@
       border-radius: 9px;
       font-size: 13px;
       font-weight: 800;
-      color: #ffffff;
+      color: #fff;
       cursor: pointer;
     }
     .btn:active {
       transform: scale(0.97);
     }
     .btn-red {
-      background: #ff003c;
+      background: #ff1e00;
     }
-    .btn-stop {
-      background: #242433;
-      border: 1px solid #ff003c;
-    }
-    .btn-purple {
-      background: #8400ff;
-    }
-    .btn-blue {
-      background: #0077ff;
-    }
-    .grid-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
+    .btn-dark {
+      background: #1d1d29;
+      border: 1px solid #ff1e00;
     }
     .box {
-      background: #181824;
-      border: 1px solid #2c2c40;
-      border-radius: 11px;
+      background: #171722;
+      border: 1px solid #2b2b3d;
+      border-radius: 12px;
       padding: 12px;
       margin: 10px 0;
+    }
+    .top-controls {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .eq-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      text-align: center;
+      margin-top: 8px;
+    }
+    .eq-col label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      color: #ff9d00;
+      margin-bottom: 6px;
+    }
+    .eq-col span {
+      display: block;
+      font-size: 10px;
+      color: #c8c8dc;
+      margin-top: 4px;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: #ff2a00;
     }
     .row {
       display: flex;
       justify-content: space-between;
-      align-items: center;
-      font-size: 13px;
-      margin-bottom: 6px;
+      font-size: 12px;
+      margin-bottom: 5px;
     }
     .val {
-      color: #ff2a5f;
+      color: #ff9d00;
       font-weight: 800;
-    }
-    input[type="range"] {
-      width: 100%;
-      accent-color: #ff003c;
-    }
-    input[type="file"],
-    textarea {
-      width: 100%;
-      background: #0b0b12;
-      color: #ffffff;
-      border: 1px solid #33334a;
-      border-radius: 8px;
-      padding: 9px;
-      font-size: 12px;
-      margin-top: 6px;
-    }
-    textarea {
-      min-height: 70px;
-      resize: vertical;
-      font-family: inherit;
-    }
-    .meter-bg {
-      width: 100%;
-      height: 12px;
-      background: #0a0a10;
-      border-radius: 6px;
-      overflow: hidden;
-      border: 1px solid #2e2e42;
-    }
-    .meter-fill {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, #00ff88, #ffaa00, #ff003c);
-      transition: width 0.05s linear;
-    }
-    .file-txt {
-      margin-top: 6px;
-      font-size: 11px;
-      color: #9ad7ff;
-      word-break: break-word;
     }
     .status {
       margin-top: 12px;
@@ -144,152 +121,134 @@
       border-left: 4px solid #00ff88;
       color: #00ff88;
       font-size: 12px;
-      word-break: break-word;
     }
   </style>
 </head>
 <body>
-  <div class="panel">
+  <div class="app">
     <div class="header">
-      <div class="title">RK RAJA XWD</div>
-      <div class="sub">Loud Voice + Noise Return • Clean Stop • AI File Speaker</div>
+      <div class="brand">RK RAJA XWD</div>
+      <div class="sub">Heavy Bass Clip • 5-Band EQ • Gain & Vol</div>
     </div>
 
-    <button id="startBtn" class="btn btn-red" onclick="startVoice()">START LOUD VOICE</button>
-    <button id="stopBtn" class="btn btn-stop" onclick="stopEverything()" style="display:none;">STOP ALL</button>
+    <button id="startBtn" class="btn btn-red" onclick="startEngine()">START MIC ENGINE</button>
+    <button id="stopBtn" class="btn btn-dark" onclick="stopEngine()" style="display:none;">STOP ENGINE</button>
+
+    <div class="box">
+      <div class="top-controls">
+        <div>
+          <div class="row">
+            <span>Gain</span>
+            <span id="gainLabel" class="val">45x</span>
+          </div>
+          <input id="gainSlider" type="range" min="0" max="150" value="45" oninput="updateAudio()" />
+        </div>
+        <div>
+          <div class="row">
+            <span>Vol</span>
+            <span id="volLabel" class="val">100%</span>
+          </div>
+          <input id="volSlider" type="range" min="0" max="100" value="100" oninput="updateAudio()" />
+        </div>
+      </div>
+
+      <div style="margin-top: 12px;">
+        <div class="row">
+          <span>Heavy Bass / Clip Drive</span>
+          <span id="bassLabel" class="val">+16 dB</span>
+        </div>
+        <input id="bassSlider" type="range" min="0" max="25" value="16" oninput="updateAudio()" />
+      </div>
+    </div>
 
     <div class="box">
       <div class="row">
-        <span>Live Mic Input</span>
-        <span id="meterVal" class="val">0%</span>
+        <span>Equalizer (Hz)</span>
+        <span class="val">-12 to +18 dB</span>
       </div>
-      <div class="meter-bg">
-        <div id="meterBar" class="meter-fill"></div>
+      <div class="eq-grid">
+        <div class="eq-col">
+          <label>60</label>
+          <input id="eq60" type="range" min="-12" max="18" value="14" oninput="updateAudio()" />
+          <span id="v60">+14</span>
+        </div>
+        <div class="eq-col">
+          <label>230</label>
+          <input id="eq230" type="range" min="-12" max="18" value="10" oninput="updateAudio()" />
+          <span id="v230">+10</span>
+        </div>
+        <div class="eq-col">
+          <label>910</label>
+          <input id="eq910" type="range" min="-12" max="18" value="4" oninput="updateAudio()" />
+          <span id="v910">+4</span>
+        </div>
+        <div class="eq-col">
+          <label>3600</label>
+          <input id="eq3600" type="range" min="-12" max="18" value="6" oninput="updateAudio()" />
+          <span id="v3600">+6</span>
+        </div>
+        <div class="eq-col">
+          <label>14000</label>
+          <input id="eq14000" type="range" min="-12" max="18" value="5" oninput="updateAudio()" />
+          <span id="v14000">+5</span>
+        </div>
       </div>
-    </div>
-
-    <div class="box">
-      <div class="row">
-        <span>Loudness + Noise (Kam - Bahut Tez)</span>
-        <span id="loudVal" class="val">50x</span>
-      </div>
-      <input id="loudSlider" type="range" min="0" max="150" value="50" oninput="syncAudio()" />
-
-      <div class="row" style="margin-top: 10px;">
-        <span>Return Volume (Tujhe Sunai De)</span>
-        <span id="retVal" class="val">100%</span>
-      </div>
-      <input id="retSlider" type="range" min="0" max="100" value="100" oninput="syncAudio()" />
-
-      <div class="grid-2" style="margin-top: 10px;">
-        <button id="noiseBtn" class="btn btn-purple" onclick="toggleNoise()">NOISE EFFECT: ON</button>
-        <button id="muteBtn" class="btn btn-stop" onclick="toggleMute()">MUTE: OFF</button>
-      </div>
-    </div>
-
-    <div class="box">
-      <div class="row">
-        <span>AI File / Text Speaker</span>
-        <span class="val">AI VOICE</span>
-      </div>
-
-      <input id="fileInput" type="file" accept=".txt,.md,.csv,audio/*" onchange="onFileChange(event)" />
-      <div id="fileName" class="file-txt">Koi file select nahi hai</div>
-
-      <textarea id="aiText" placeholder="File ka text yahan aayega ya jo bulwana hai wo yahan likho..."></textarea>
-
-      <div class="grid-2" style="margin-top: 8px;">
-        <button class="btn btn-blue" onclick="speakNow()">AI BOLO</button>
-        <button class="btn btn-stop" onclick="stopAiOnly()">AI STOP</button>
-      </div>
-
-      <audio id="audioFilePlayer" controls style="width: 100%; margin-top: 8px; display: none;"></audio>
     </div>
 
     <div id="status" class="status">Status: Ready</div>
   </div>
 
   <script>
-    let ctx = null;
-    let micStream = null;
-    let micSource = null;
-    let analyser = null;
-    let noiseShaper = null;
-    let trebleFilter = null;
-    let loudGain = null;
-    let retGain = null;
-    let rafId = null;
-
-    let noiseOn = true;
-    let muted = false;
-    let manualAiStop = false;
+    let ctx, stream, source, bassFilter, clipShaper, gainNode, volNode;
+    let eqFilters = {};
+    const freqs = [60, 230, 910, 3600, 14000];
 
     function setStatus(msg) {
       document.getElementById('status').innerText = 'Status: ' + msg;
     }
 
-    async function ensureCtx() {
-      if (!ctx) {
-        const AC = window.AudioContext || window.webkitAudioContext;
-        ctx = new AC();
-      }
-      if (ctx.state === 'suspended') {
-        await ctx.resume();
-      }
-    }
-
-    function buildNoiseCurve(amount) {
-      const k = Math.max(20, Math.min(800, amount));
+    function makeClipCurve(drive) {
+      const k = Math.max(5, drive * 25);
       const n = 44100;
       const curve = new Float32Array(n);
       for (let i = 0; i < n; i++) {
         const x = (i * 2) / n - 1;
-        curve[i] = ((3 + k) * x * 20 * (Math.PI / 180)) / (Math.PI + k * Math.abs(x));
+        // Hard-ish saturation for heavy bassy loudness
+        const raw = ((1 + k * 0.08) * x) / (1 + k * 0.08 * Math.abs(x));
+        curve[i] = Math.max(-0.95, Math.min(0.95, raw * 1.4));
       }
       return curve;
     }
 
-    function syncAudio() {
-      const loud = parseFloat(document.getElementById('loudSlider').value);
-      const ret = parseFloat(document.getElementById('retSlider').value) / 100;
+    function updateAudio() {
+      const gainVal = parseFloat(document.getElementById('gainSlider').value);
+      const volVal = parseFloat(document.getElementById('volSlider').value) / 100;
+      const bassVal = parseFloat(document.getElementById('bassSlider').value);
 
-      document.getElementById('loudVal').innerText = muted ? 'MUTED' : loud + 'x';
-      document.getElementById('retVal').innerText = Math.round(ret * 100) + '%';
+      document.getElementById('gainLabel').innerText = gainVal + 'x';
+      document.getElementById('volLabel').innerText = Math.round(volVal * 100) + '%';
+      document.getElementById('bassLabel').innerText = '+' + bassVal + ' dB';
 
-      if (loudGain) {
-        loudGain.gain.value = muted ? 0 : loud;
-      }
-      if (noiseShaper) {
-        noiseShaper.curve = noiseOn ? buildNoiseCurve(loud * 3) : null;
-      }
-      if (trebleFilter) {
-        trebleFilter.gain.value = noiseOn ? Math.min(20, loud / 6) : 6;
-      }
-      if (retGain) {
-        retGain.gain.value = ret;
-      }
+      if (bassFilter) bassFilter.gain.value = bassVal;
+      if (clipShaper) clipShaper.curve = bassVal > 0 ? makeClipCurve(bassVal) : null;
+      if (gainNode) gainNode.gain.value = gainVal;
+      if (volNode) volNode.gain.value = volVal;
+
+      freqs.forEach((f) => {
+        const val = parseFloat(document.getElementById('eq' + f).value);
+        document.getElementById('v' + f).innerText = (val >= 0 ? '+' : '') + val;
+        if (eqFilters[f]) eqFilters[f].gain.value = val;
+      });
     }
 
-    function loopMeter() {
-      if (!analyser) return;
-      const data = new Uint8Array(analyser.frequencyBinCount);
-      analyser.getByteFrequencyData(data);
-      let sum = 0;
-      for (let i = 0; i < data.length; i++) {
-        sum += data[i];
-      }
-      const pct = Math.min(100, Math.round((sum / data.length / 128) * 100));
-      document.getElementById('meterBar').style.width = pct + '%';
-      document.getElementById('meterVal').innerText = pct + '%';
-      rafId = requestAnimationFrame(loopMeter);
-    }
-
-    async function startVoice() {
+    async function startEngine() {
       try {
-        stopMicOnly();
-        await ensureCtx();
+        stopEngine();
+        const AC = window.AudioContext || window.webkitAudioContext;
+        ctx = new AC({ latencyHint: 'interactive' });
+        if (ctx.state === 'suspended') await ctx.resume();
 
-        micStream = await navigator.mediaDevices.getUserMedia({
+        stream = await navigator.mediaDevices.getUserMedia({
           audio: {
             echoCancellation: false,
             noiseSuppression: false,
@@ -298,154 +257,73 @@
           video: false
         });
 
-        micSource = ctx.createMediaStreamSource(micStream);
-        analyser = ctx.createAnalyser();
-        analyser.fftSize = 256;
+        source = ctx.createMediaStreamSource(stream);
 
-        trebleFilter = ctx.createBiquadFilter();
-        trebleFilter.type = 'highshelf';
-        trebleFilter.frequency.value = 1500;
+        bassFilter = ctx.createBiquadFilter();
+        bassFilter.type = 'lowshelf';
+        bassFilter.frequency.value = 160;
 
-        noiseShaper = ctx.createWaveShaper();
-        noiseShaper.oversample = '2x';
+        let prevNode = source;
+        prevNode.connect(bassFilter);
+        prevNode = bassFilter;
 
-        loudGain = ctx.createGain();
-        retGain = ctx.createGain();
+        freqs.forEach((f, index) => {
+          const filter = ctx.createBiquadFilter();
+          if (index === 0) {
+            filter.type = 'lowshelf';
+          } else if (index === freqs.length - 1) {
+            filter.type = 'highshelf';
+          } else {
+            filter.type = 'peaking';
+            filter.Q.value = 1.4;
+          }
+          filter.frequency.value = f;
+          eqFilters[f] = filter;
+          prevNode.connect(filter);
+          prevNode = filter;
+        });
 
-        micSource.connect(analyser);
-        analyser.connect(trebleFilter);
-        trebleFilter.connect(noiseShaper);
-        noiseShaper.connect(loudGain);
-        loudGain.connect(retGain);
-        retGain.connect(ctx.destination);
+        clipShaper = ctx.createWaveShaper();
+        clipShaper.oversample = 'none';
 
-        syncAudio();
+        gainNode = ctx.createGain();
+        volNode = ctx.createGain();
+
+        prevNode.connect(clipShaper);
+        clipShaper.connect(gainNode);
+        gainNode.connect(volNode);
+        volNode.connect(ctx.destination);
+
+        updateAudio();
         document.getElementById('startBtn').style.display = 'none';
         document.getElementById('stopBtn').style.display = 'block';
-        setStatus('LIVE — Bol kar loud voice + noise check karo');
-        loopMeter();
+        setStatus('LIVE — Video jaisa Bass + EQ active hai');
       } catch (err) {
-        setStatus('Mic Error: ' + err.message);
+        setStatus('Error: ' + err.message);
       }
     }
 
-    function stopMicOnly() {
-      if (rafId) {
-        cancelAnimationFrame(rafId);
-        rafId = null;
+    function stopEngine() {
+      if (stream) {
+        stream.getTracks().forEach((t) => {
+          try { t.stop(); } catch (_) {}
+        });
+        stream = null;
       }
-      if (micStream) {
-        micStream.getTracks().forEach((t) => t.stop());
-        micStream = null;
-      }
-      [micSource, analyser, trebleFilter, noiseShaper, loudGain, retGain].forEach((node) => {
-        if (node) {
-          try { node.disconnect(); } catch (_) {}
+      [source, bassFilter, clipShaper, gainNode, volNode, ...Object.values(eqFilters)].forEach((n) => {
+        if (n) {
+          try { n.disconnect(); } catch (_) {}
         }
       });
-      micSource = analyser = trebleFilter = noiseShaper = loudGain = retGain = null;
-
-      document.getElementById('meterBar').style.width = '0%';
-      document.getElementById('meterVal').innerText = '0%';
-    }
-
-    function stopAiOnly() {
-      manualAiStop = true;
-      if ('speechSynthesis' in window) {
-        window.speechSynthesis.cancel();
-      }
-      const player = document.getElementById('audioFilePlayer');
-      if (player) {
-        player.pause();
-        player.currentTime = 0;
-      }
-      setStatus('AI Voice / Audio Stopped');
-    }
-
-    function stopEverything() {
-      stopMicOnly();
-      stopAiOnly();
+      source = bassFilter = clipShaper = gainNode = volNode = null;
+      eqFilters = {};
       if (ctx && ctx.state !== 'closed') {
-        ctx.suspend().catch(() => {});
+        ctx.close().catch(() => {});
+        ctx = null;
       }
       document.getElementById('startBtn').style.display = 'block';
       document.getElementById('stopBtn').style.display = 'none';
-      setStatus('ALL STOPPED');
-    }
-
-    function toggleNoise() {
-      noiseOn = !noiseOn;
-      document.getElementById('noiseBtn').innerText = 'NOISE EFFECT: ' + (noiseOn ? 'ON' : 'OFF');
-      syncAudio();
-      setStatus('Noise Effect ' + (noiseOn ? 'ON' : 'OFF'));
-    }
-
-    function toggleMute() {
-      muted = !muted;
-      document.getElementById('muteBtn').innerText = 'MUTE: ' + (muted ? 'ON' : 'OFF');
-      syncAudio();
-      setStatus(muted ? 'Mic Muted' : 'Mic Unmuted');
-    }
-
-    function onFileChange(e) {
-      const file = e.target.files && e.target.files[0];
-      if (!file) return;
-
-      document.getElementById('fileName').innerText = 'File: ' + file.name;
-      const player = document.getElementById('audioFilePlayer');
-
-      if (file.type.startsWith('audio/')) {
-        player.src = URL.createObjectURL(file);
-        player.style.display = 'block';
-        player.volume = 1.0;
-        setStatus('Audio file ready — Play button dabao');
-      } else {
-        player.style.display = 'none';
-        const reader = new FileReader();
-        reader.onload = function (ev) {
-          document.getElementById('aiText').value = String(ev.target.result || '').trim();
-          setStatus('Text file load ho gayi — "AI BOLO" dabao');
-        };
-        reader.readAsText(file);
-      }
-    }
-
-    function speakNow() {
-      const txt = document.getElementById('aiText').value.trim();
-      if (!txt) {
-        setStatus('Pehle koi text likho ya .txt file chuno');
-        return;
-      }
-      if (!('speechSynthesis' in window)) {
-        setStatus('Is browser mein AI voice support nahi hai');
-        return;
-      }
-
-      manualAiStop = false;
-      window.speechSynthesis.cancel();
-
-      setTimeout(() => {
-        const utter = new SpeechSynthesisUtterance(txt);
-        utter.volume = 1.0;
-        utter.rate = 1.05;
-        utter.pitch = 1.0;
-
-        const voices = window.speechSynthesis.getVoices();
-        const hindiOrEng = voices.find((v) => /hi|en/i.test(v.lang)) || voices[0];
-        if (hindiOrEng) utter.voice = hindiOrEng;
-
-        utter.onstart = () => setStatus('AI Bol Raha Hai...');
-        utter.onend = () => {
-          if (!manualAiStop) setStatus('AI Bol Chuka');
-        };
-        utter.onerror = (ev) => {
-          if (!manualAiStop && ev.error !== 'interrupted') {
-            setStatus('AI Error: ' + ev.error);
-          }
-        };
-
-        window.speechSynthesis.speak(utter);
-      }, 60);
+      setStatus('Stopped');
     }
   </script>
 </body>
