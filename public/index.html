@@ -3,309 +3,269 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>FYTLoud Mic Controller</title>
+  <title>Loud Return & Voice Control</title>
   <style>
     * { box-sizing: border-box; }
     body {
-      background-color: #070709;
-      color: #ffffff;
-      font-family: 'Segoe UI', Arial, sans-serif;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      min-height: 100vh;
       margin: 0;
+      min-height: 100vh;
+      background: #07070a;
+      color: #fff;
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
       padding: 16px;
     }
     .panel {
-      background: #111116;
+      width: 100%;
+      max-width: 400px;
+      background: #12121a;
       border: 2px solid #ff003c;
       border-radius: 14px;
       padding: 20px;
-      width: 100%;
-      max-width: 400px;
-      box-shadow: 0 0 25px rgba(255, 0, 60, 0.35);
+      box-shadow: 0 0 24px rgba(255, 0, 60, 0.35);
     }
-    h1 {
-      margin: 0 0 4px 0;
-      font-size: 21px;
-      color: #ff003c;
+    h2 {
+      margin: 0 0 5px;
       text-align: center;
-      letter-spacing: 1px;
+      color: #ff003c;
+      font-size: 20px;
+      letter-spacing: 0.5px;
     }
     .sub {
       text-align: center;
       font-size: 12px;
-      color: #a0a0b0;
-      margin-bottom: 16px;
+      color: #a5a5b8;
+      margin-bottom: 14px;
     }
-    .btn {
+    button {
       width: 100%;
       padding: 12px;
       margin: 6px 0;
-      font-size: 14px;
-      font-weight: 700;
       border: none;
       border-radius: 8px;
-      cursor: pointer;
+      font-size: 14px;
+      font-weight: bold;
       color: #fff;
-      background: #ff003c;
+      cursor: pointer;
     }
-    .btn:active { transform: scale(0.97); }
-    .btn-dark { background: #22222b; border: 1px solid #ff003c; }
-    .btn-purple { background: #9d00ff; }
-    .btn-blue { background: #0077ff; }
-    .btn-orange { background: #ff5500; }
+    button:active { transform: scale(0.97); }
+    .red { background: #ff003c; }
+    .dark { background: #222230; border: 1px solid #ff003c; }
+    .purple { background: #8400ff; }
     .box {
-      background: #181820;
-      border: 1px solid #2a2a38;
+      background: #191924;
+      border: 1px solid #2c2c3e;
       border-radius: 10px;
-      padding: 12px 14px;
+      padding: 12px;
       margin: 10px 0;
     }
     .row {
       display: flex;
       justify-content: space-between;
-      align-items: center;
-      margin-bottom: 8px;
       font-size: 14px;
+      margin-bottom: 8px;
     }
-    .badge { color: #ff2a5f; font-weight: bold; }
+    .val { color: #ff2a5f; font-weight: bold; }
     input[type="range"] {
       width: 100%;
       accent-color: #ff003c;
-      cursor: pointer;
+    }
+    .meter-bg {
+      width: 100%;
+      height: 12px;
+      background: #0c0c12;
+      border-radius: 6px;
+      overflow: hidden;
+      border: 1px solid #2f2f42;
+    }
+    .meter-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #00ff88, #ffaa00, #ff003c);
+      transition: width 0.06s linear;
     }
     .status {
       margin-top: 12px;
       padding: 10px;
       border-radius: 8px;
-      background: #0d0d12;
+      background: #0c0c12;
       border-left: 4px solid #00ff88;
-      font-size: 12px;
       color: #00ff88;
+      font-size: 12px;
       word-break: break-word;
     }
   </style>
 </head>
 <body>
-
   <div class="panel">
-    <h1>FYT LOUD MIC CONTROL</h1>
-    <div class="sub">Mic Kam/Zyada • Fight Boost • Noise</div>
+    <h2>LOUD RETURN CONTROLLER</h2>
+    <div class="sub">Self Voice Return • Kam/Zyada • Boost</div>
 
-    <button id="startBtn" class="btn" onclick="startMic()">START MIC</button>
-    <button id="stopBtn" class="btn btn-dark" onclick="stopMic()" style="display:none;">STOP MIC</button>
+    <button id="startBtn" class="red" onclick="startAll()">START MIC & RETURN</button>
+    <button id="stopBtn" class="dark" onclick="stopAll()" style="display:none;">STOP ALL</button>
 
     <div class="box">
       <div class="row">
-        <span>Mic Voice (Kam / Zyada)</span>
-        <span id="gainLabel" class="badge">25x</span>
+        <span>Mic Input Level</span>
+        <span id="levelText" class="val">0%</span>
       </div>
-      <input type="range" id="gainSlider" min="0" max="100" value="25" oninput="updateGain()">
+      <div class="meter-bg">
+        <div id="levelBar" class="meter-fill"></div>
+      </div>
     </div>
 
-    <button id="muteBtn" class="btn btn-dark" onclick="toggleMute()">MUTE MIC (0x)</button>
-    <button id="distBtn" class="btn btn-orange" onclick="toggleDistortion()">FIGHT DISTORTION: ON</button>
-    <button id="buzzBtn" class="btn btn-purple" onclick="toggleBuzz()">HEAVY BUZZ NOISE</button>
-    <button id="whiteBtn" class="btn btn-blue" onclick="toggleWhiteNoise()">STATIC WHITE NOISE</button>
+    <div class="box">
+      <div class="row">
+        <span>Voice Boost (Kam / Zyada)</span>
+        <span id="boostText" class="val">25x</span>
+      </div>
+      <input id="boostSlider" type="range" min="0" max="80" value="25" oninput="applyControls()">
+    </div>
 
-    <div id="status" class="status">Status: Ready — Mic start karein</div>
+    <div class="box">
+      <div class="row">
+        <span>Return Volume (Tujhe Sunai De)</span>
+        <span id="returnText" class="val">100%</span>
+      </div>
+      <input id="returnSlider" type="range" min="0" max="100" value="100" oninput="applyControls()">
+    </div>
+
+    <button id="returnBtn" class="dark" onclick="toggleReturn()">RETURN VOICE: ON</button>
+    <button id="muteBtn" class="dark" onclick="toggleMute()">MIC MUTE: OFF</button>
+    <button id="distBtn" class="purple" onclick="toggleDist()">HEAVY EFFECT: OFF</button>
+
+    <div id="status" class="status">Status: Ready</div>
   </div>
 
   <script>
-    let audioCtx = null;
-    let micStream = null;
-    let micSource = null;
-    let gainNode = null;
-    let compressorNode = null;
-    let distortionNode = null;
+    let ctx, stream, micSrc, boostGain, returnGain, compNode, distNode, analyser, rafId;
+    let returnOn = true, micMuted = false, distOn = false;
 
-    let isMuted = false;
-    let savedGain = 25;
-    let distortionEnabled = true;
-
-    let buzzOsc = null;
-    let buzzGain = null;
-    let buzzActive = false;
-
-    let whiteNode = null;
-    let whiteGain = null;
-    let whiteActive = false;
-
-    function ensureAudioContext() {
-      if (!audioCtx) {
-        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-        audioCtx = new AudioContextClass();
+    async function ensureCtx() {
+      if (!ctx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        ctx = new AC();
       }
-      if (audioCtx.state === 'suspended') {
-        audioCtx.resume();
+      if (ctx.state === 'suspended') {
+        await ctx.resume();
       }
-    }
-
-    function createDistortionCurve(amount) {
-      const k = typeof amount === 'number' ? amount : 500;
-      const nSamples = 44100;
-      const curve = new Float32Array(nSamples);
-      const deg = Math.PI / 180;
-      for (let i = 0; i < nSamples; i++) {
-        const x = (i * 2) / nSamples - 1;
-        curve[i] = ((3 + k) * x * 20 * deg) / (Math.PI + k * Math.abs(x));
-      }
-      return curve;
     }
 
     function setStatus(msg) {
       document.getElementById('status').innerText = 'Status: ' + msg;
     }
 
-    async function startMic() {
+    function makeDistCurve(k = 300) {
+      const n = 44100, curve = new Float32Array(n);
+      for (let i = 0; i < n; i++) {
+        const x = (i * 2) / n - 1;
+        curve[i] = ((3 + k) * x * 20 * (Math.PI / 180)) / (Math.PI + k * Math.abs(x));
+      }
+      return curve;
+    }
+
+    function applyControls() {
+      const boostVal = parseFloat(document.getElementById('boostSlider').value);
+      const retSliderVal = parseFloat(document.getElementById('returnSlider').value) / 100;
+
+      document.getElementById('boostText').innerText = micMuted ? 'MUTED' : boostVal + 'x';
+      document.getElementById('returnText').innerText = returnOn ? Math.round(retSliderVal * 100) + '%' : 'OFF';
+
+      if (boostGain) {
+        boostGain.gain.value = micMuted ? 0 : boostVal;
+      }
+      if (returnGain) {
+        returnGain.gain.value = returnOn ? retSliderVal : 0;
+      }
+    }
+
+    function trackLevel() {
+      if (!analyser) return;
+      const arr = new Uint8Array(analyser.frequencyBinCount);
+      analyser.getByteFrequencyData(arr);
+      let total = 0;
+      for (let i = 0; i < arr.length; i++) total += arr[i];
+      const pct = Math.min(100, Math.round((total / arr.length / 128) * 100));
+      document.getElementById('levelBar').style.width = pct + '%';
+      document.getElementById('levelText').innerText = pct + '%';
+      rafId = requestAnimationFrame(trackLevel);
+    }
+
+    async function startAll() {
       try {
-        ensureAudioContext();
-        micStream = await navigator.mediaDevices.getUserMedia({
+        await ensureCtx();
+        stream = await navigator.mediaDevices.getUserMedia({
           audio: {
             echoCancellation: false,
             noiseSuppression: false,
             autoGainControl: false
-          },
-          video: false
+          }
         });
 
-        micSource = audioCtx.createMediaStreamSource(micStream);
+        micSrc = ctx.createMediaStreamSource(stream);
+        analyser = ctx.createAnalyser();
+        analyser.fftSize = 256;
 
-        distortionNode = audioCtx.createWaveShaper();
-        distortionNode.curve = distortionEnabled ? createDistortionCurve(500) : null;
-        distortionNode.oversample = '4x';
+        distNode = ctx.createWaveShaper();
+        distNode.curve = distOn ? makeDistCurve(300) : null;
+        distNode.oversample = '4x';
 
-        gainNode = audioCtx.createGain();
-        const initialGain = parseFloat(document.getElementById('gainSlider').value);
-        savedGain = initialGain;
-        gainNode.gain.value = isMuted ? 0 : initialGain;
+        boostGain = ctx.createGain();
+        compNode = ctx.createDynamicsCompressor();
+        compNode.threshold.value = -12;
+        compNode.ratio.value = 10;
 
-        compressorNode = audioCtx.createDynamicsCompressor();
-        compressorNode.threshold.value = -12;
-        compressorNode.knee.value = 10;
-        compressorNode.ratio.value = 12;
-        compressorNode.attack.value = 0.003;
-        compressorNode.release.value = 0.15;
+        returnGain = ctx.createGain();
 
-        micSource.connect(distortionNode);
-        distortionNode.connect(gainNode);
-        gainNode.connect(compressorNode);
-        compressorNode.connect(audioCtx.destination);
+        micSrc.connect(analyser);
+        analyser.connect(distNode);
+        distNode.connect(boostGain);
+        boostGain.connect(compNode);
+        compNode.connect(returnGain);
+        returnGain.connect(ctx.destination);
 
+        applyControls();
         document.getElementById('startBtn').style.display = 'none';
         document.getElementById('stopBtn').style.display = 'block';
-        setStatus('Mic ON — Slider se awaaz kam/zyada karein');
+        setStatus('Live — Bol kar return voice aur slider check karein');
+        trackLevel();
       } catch (err) {
         setStatus('Error: ' + err.message);
       }
     }
 
-    function stopMic() {
-      if (micStream) {
-        micStream.getTracks().forEach(track => track.stop());
-        micStream = null;
-      }
-      [micSource, distortionNode, gainNode, compressorNode].forEach(node => {
-        if (node) node.disconnect();
-      });
-      micSource = distortionNode = gainNode = compressorNode = null;
+    function stopAll() {
+      if (rafId) cancelAnimationFrame(rafId);
+      if (stream) { stream.getTracks().forEach(t => t.stop()); stream = null; }
+      [micSrc, analyser, distNode, boostGain, compNode, returnGain].forEach(n => { if (n) n.disconnect(); });
+      micSrc = analyser = distNode = boostGain = compNode = returnGain = null;
 
+      document.getElementById('levelBar').style.width = '0%';
+      document.getElementById('levelText').innerText = '0%';
       document.getElementById('startBtn').style.display = 'block';
       document.getElementById('stopBtn').style.display = 'none';
-      setStatus('Mic OFF');
+      setStatus('Stopped');
     }
 
-    function updateGain() {
-      const val = parseFloat(document.getElementById('gainSlider').value);
-      savedGain = val;
-      if (!isMuted) {
-        document.getElementById('gainLabel').innerText = val + 'x';
-        if (gainNode) gainNode.gain.value = val;
-      }
+    function toggleReturn() {
+      returnOn = !returnOn;
+      document.getElementById('returnBtn').innerText = 'RETURN VOICE: ' + (returnOn ? 'ON' : 'OFF');
+      applyControls();
     }
 
     function toggleMute() {
-      isMuted = !isMuted;
-      const btn = document.getElementById('muteBtn');
-      if (isMuted) {
-        if (gainNode) gainNode.gain.value = 0;
-        document.getElementById('gainLabel').innerText = 'MUTED (0x)';
-        btn.innerText = 'UNMUTE MIC';
-        setStatus('Mic Muted');
-      } else {
-        const currentVal = parseFloat(document.getElementById('gainSlider').value) || savedGain;
-        if (gainNode) gainNode.gain.value = currentVal;
-        document.getElementById('gainLabel').innerText = currentVal + 'x';
-        btn.innerText = 'MUTE MIC (0x)';
-        setStatus('Mic Unmuted (' + currentVal + 'x)');
-      }
+      micMuted = !micMuted;
+      document.getElementById('muteBtn').innerText = 'MIC MUTE: ' + (micMuted ? 'ON' : 'OFF');
+      applyControls();
     }
 
-    function toggleDistortion() {
-      distortionEnabled = !distortionEnabled;
-      document.getElementById('distBtn').innerText = 'FIGHT DISTORTION: ' + (distortionEnabled ? 'ON' : 'OFF');
-      if (distortionNode) {
-        distortionNode.curve = distortionEnabled ? createDistortionCurve(500) : null;
-      }
-      setStatus('Fight Distortion ' + (distortionEnabled ? 'ON' : 'OFF'));
-    }
-
-    function toggleBuzz() {
-      ensureAudioContext();
-      const btn = document.getElementById('buzzBtn');
-      if (!buzzActive) {
-        buzzOsc = audioCtx.createOscillator();
-        buzzGain = audioCtx.createGain();
-        buzzOsc.type = 'sawtooth';
-        buzzOsc.frequency.setValueAtTime(140, audioCtx.currentTime);
-        buzzGain.gain.setValueAtTime(1.0, audioCtx.currentTime);
-        buzzOsc.connect(buzzGain);
-        buzzGain.connect(audioCtx.destination);
-        buzzOsc.start();
-        buzzActive = true;
-        btn.innerText = 'STOP HEAVY BUZZ NOISE';
-        setStatus('Heavy Buzz ON');
-      } else {
-        if (buzzOsc) { buzzOsc.stop(); buzzOsc.disconnect(); buzzOsc = null; }
-        if (buzzGain) { buzzGain.disconnect(); buzzGain = null; }
-        buzzActive = false;
-        btn.innerText = 'HEAVY BUZZ NOISE';
-        setStatus('Heavy Buzz OFF');
-      }
-    }
-
-    function toggleWhiteNoise() {
-      ensureAudioContext();
-      const btn = document.getElementById('whiteBtn');
-      if (!whiteActive) {
-        const bufferSize = 2 * audioCtx.sampleRate;
-        const noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
-        const output = noiseBuffer.getChannelData(0);
-        for (let i = 0; i < bufferSize; i++) output[i] = Math.random() * 2 - 1;
-
-        whiteNode = audioCtx.createBufferSource();
-        whiteNode.buffer = noiseBuffer;
-        whiteNode.loop = true;
-
-        whiteGain = audioCtx.createGain();
-        whiteGain.gain.setValueAtTime(1.0, audioCtx.currentTime);
-
-        whiteNode.connect(whiteGain);
-        whiteGain.connect(audioCtx.destination);
-        whiteNode.start();
-        whiteActive = true;
-        btn.innerText = 'STOP STATIC WHITE NOISE';
-        setStatus('Static White Noise ON');
-      } else {
-        if (whiteNode) { whiteNode.stop(); whiteNode.disconnect(); whiteNode = null; }
-        if (whiteGain) { whiteGain.disconnect(); whiteGain = null; }
-        whiteActive = false;
-        btn.innerText = 'STATIC WHITE NOISE';
-        setStatus('Static White Noise OFF');
-      }
+    function toggleDist() {
+      distOn = !distOn;
+      document.getElementById('distBtn').innerText = 'HEAVY EFFECT: ' + (distOn ? 'ON' : 'OFF');
+      if (distNode) distNode.curve = distOn ? makeDistCurve(300) : null;
+      setStatus('Heavy Effect ' + (distOn ? 'ON' : 'OFF'));
     }
   </script>
 </body>
