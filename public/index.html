@@ -3,11 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>RK LOUD MIC & NOISE BOOSTER</title>
+  <title>FYTLoud Mic Controller</title>
   <style>
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
     body {
       background-color: #070709;
       color: #ffffff;
@@ -24,14 +22,14 @@
       background: #111116;
       border: 2px solid #ff003c;
       border-radius: 14px;
-      padding: 22px;
+      padding: 20px;
       width: 100%;
       max-width: 400px;
       box-shadow: 0 0 25px rgba(255, 0, 60, 0.35);
     }
     h1 {
-      margin: 0 0 6px 0;
-      font-size: 22px;
+      margin: 0 0 4px 0;
+      font-size: 21px;
       color: #ff003c;
       text-align: center;
       letter-spacing: 1px;
@@ -40,40 +38,31 @@
       text-align: center;
       font-size: 12px;
       color: #a0a0b0;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
     .btn {
       width: 100%;
-      padding: 13px;
-      margin: 7px 0;
-      font-size: 15px;
+      padding: 12px;
+      margin: 6px 0;
+      font-size: 14px;
       font-weight: 700;
       border: none;
       border-radius: 8px;
       cursor: pointer;
       color: #fff;
       background: #ff003c;
-      transition: transform 0.12s ease, opacity 0.2s ease;
     }
-    .btn:active {
-      transform: scale(0.97);
-    }
-    .btn-stop {
-      background: #22222b;
-      border: 1px solid #ff003c;
-    }
-    .btn-buzz {
-      background: #9d00ff;
-    }
-    .btn-white {
-      background: #0077ff;
-    }
+    .btn:active { transform: scale(0.97); }
+    .btn-dark { background: #22222b; border: 1px solid #ff003c; }
+    .btn-purple { background: #9d00ff; }
+    .btn-blue { background: #0077ff; }
+    .btn-orange { background: #ff5500; }
     .box {
       background: #181820;
       border: 1px solid #2a2a38;
       border-radius: 10px;
       padding: 12px 14px;
-      margin: 12px 0;
+      margin: 10px 0;
     }
     .row {
       display: flex;
@@ -82,22 +71,19 @@
       margin-bottom: 8px;
       font-size: 14px;
     }
-    .badge {
-      color: #ff2a5f;
-      font-weight: bold;
-    }
+    .badge { color: #ff2a5f; font-weight: bold; }
     input[type="range"] {
       width: 100%;
       accent-color: #ff003c;
       cursor: pointer;
     }
     .status {
-      margin-top: 14px;
+      margin-top: 12px;
       padding: 10px;
       border-radius: 8px;
       background: #0d0d12;
       border-left: 4px solid #00ff88;
-      font-size: 13px;
+      font-size: 12px;
       color: #00ff88;
       word-break: break-word;
     }
@@ -106,32 +92,26 @@
 <body>
 
   <div class="panel">
-    <h1>LOUD MIC BOOSTER</h1>
-    <div class="sub">Web Audio Gain • Distortion • Heavy Noise</div>
+    <h1>FYT LOUD MIC CONTROL</h1>
+    <div class="sub">Mic Kam/Zyada • Fight Boost • Noise</div>
 
-    <button id="startBtn" class="btn" onclick="startMic()">START LOUD MIC</button>
-    <button id="stopBtn" class="btn btn-stop" onclick="stopMic()" style="display:none;">STOP MIC</button>
-
-    <div class="box">
-      <div class="row">
-        <span>Mic Gain Boost</span>
-        <span id="gainLabel" class="badge">20x</span>
-      </div>
-      <input type="range" id="gainSlider" min="1" max="50" value="20" oninput="updateGain()">
-    </div>
+    <button id="startBtn" class="btn" onclick="startMic()">START MIC</button>
+    <button id="stopBtn" class="btn btn-dark" onclick="stopMic()" style="display:none;">STOP MIC</button>
 
     <div class="box">
       <div class="row">
-        <span>Heavy Distortion</span>
-        <span id="distLabel" class="badge">ON</span>
+        <span>Mic Voice (Kam / Zyada)</span>
+        <span id="gainLabel" class="badge">25x</span>
       </div>
-      <button id="distBtn" class="btn btn-stop" onclick="toggleDistortion()">TOGGLE DISTORTION</button>
+      <input type="range" id="gainSlider" min="0" max="100" value="25" oninput="updateGain()">
     </div>
 
-    <button id="buzzBtn" class="btn btn-buzz" onclick="toggleBuzz()">START HEAVY BUZZ NOISE</button>
-    <button id="whiteBtn" class="btn btn-white" onclick="toggleWhiteNoise()">START STATIC WHITE NOISE</button>
+    <button id="muteBtn" class="btn btn-dark" onclick="toggleMute()">MUTE MIC (0x)</button>
+    <button id="distBtn" class="btn btn-orange" onclick="toggleDistortion()">FIGHT DISTORTION: ON</button>
+    <button id="buzzBtn" class="btn btn-purple" onclick="toggleBuzz()">HEAVY BUZZ NOISE</button>
+    <button id="whiteBtn" class="btn btn-blue" onclick="toggleWhiteNoise()">STATIC WHITE NOISE</button>
 
-    <div id="status" class="status">Status: Ready</div>
+    <div id="status" class="status">Status: Ready — Mic start karein</div>
   </div>
 
   <script>
@@ -139,7 +119,11 @@
     let micStream = null;
     let micSource = null;
     let gainNode = null;
+    let compressorNode = null;
     let distortionNode = null;
+
+    let isMuted = false;
+    let savedGain = 25;
     let distortionEnabled = true;
 
     let buzzOsc = null;
@@ -161,7 +145,7 @@
     }
 
     function createDistortionCurve(amount) {
-      const k = typeof amount === 'number' ? amount : 400;
+      const k = typeof amount === 'number' ? amount : 500;
       const nSamples = 44100;
       const curve = new Float32Array(nSamples);
       const deg = Math.PI / 180;
@@ -189,20 +173,31 @@
         });
 
         micSource = audioCtx.createMediaStreamSource(micStream);
+
         distortionNode = audioCtx.createWaveShaper();
-        distortionNode.curve = distortionEnabled ? createDistortionCurve(600) : null;
+        distortionNode.curve = distortionEnabled ? createDistortionCurve(500) : null;
         distortionNode.oversample = '4x';
 
         gainNode = audioCtx.createGain();
-        gainNode.gain.value = parseFloat(document.getElementById('gainSlider').value);
+        const initialGain = parseFloat(document.getElementById('gainSlider').value);
+        savedGain = initialGain;
+        gainNode.gain.value = isMuted ? 0 : initialGain;
+
+        compressorNode = audioCtx.createDynamicsCompressor();
+        compressorNode.threshold.value = -12;
+        compressorNode.knee.value = 10;
+        compressorNode.ratio.value = 12;
+        compressorNode.attack.value = 0.003;
+        compressorNode.release.value = 0.15;
 
         micSource.connect(distortionNode);
         distortionNode.connect(gainNode);
-        gainNode.connect(audioCtx.destination);
+        gainNode.connect(compressorNode);
+        compressorNode.connect(audioCtx.destination);
 
         document.getElementById('startBtn').style.display = 'none';
         document.getElementById('stopBtn').style.display = 'block';
-        setStatus('Mic Live — Speaker full rakhein aur call ke paas le jayein');
+        setStatus('Mic ON — Slider se awaaz kam/zyada karein');
       } catch (err) {
         setStatus('Error: ' + err.message);
       }
@@ -213,113 +208,103 @@
         micStream.getTracks().forEach(track => track.stop());
         micStream = null;
       }
-      if (micSource) {
-        micSource.disconnect();
-        micSource = null;
-      }
-      if (distortionNode) {
-        distortionNode.disconnect();
-        distortionNode = null;
-      }
-      if (gainNode) {
-        gainNode.disconnect();
-        gainNode = null;
-      }
+      [micSource, distortionNode, gainNode, compressorNode].forEach(node => {
+        if (node) node.disconnect();
+      });
+      micSource = distortionNode = gainNode = compressorNode = null;
 
       document.getElementById('startBtn').style.display = 'block';
       document.getElementById('stopBtn').style.display = 'none';
-      setStatus('Mic Stopped');
+      setStatus('Mic OFF');
     }
 
     function updateGain() {
       const val = parseFloat(document.getElementById('gainSlider').value);
-      document.getElementById('gainLabel').innerText = val + 'x';
-      if (gainNode) {
-        gainNode.gain.value = val;
+      savedGain = val;
+      if (!isMuted) {
+        document.getElementById('gainLabel').innerText = val + 'x';
+        if (gainNode) gainNode.gain.value = val;
+      }
+    }
+
+    function toggleMute() {
+      isMuted = !isMuted;
+      const btn = document.getElementById('muteBtn');
+      if (isMuted) {
+        if (gainNode) gainNode.gain.value = 0;
+        document.getElementById('gainLabel').innerText = 'MUTED (0x)';
+        btn.innerText = 'UNMUTE MIC';
+        setStatus('Mic Muted');
+      } else {
+        const currentVal = parseFloat(document.getElementById('gainSlider').value) || savedGain;
+        if (gainNode) gainNode.gain.value = currentVal;
+        document.getElementById('gainLabel').innerText = currentVal + 'x';
+        btn.innerText = 'MUTE MIC (0x)';
+        setStatus('Mic Unmuted (' + currentVal + 'x)');
       }
     }
 
     function toggleDistortion() {
       distortionEnabled = !distortionEnabled;
-      document.getElementById('distLabel').innerText = distortionEnabled ? 'ON' : 'OFF';
+      document.getElementById('distBtn').innerText = 'FIGHT DISTORTION: ' + (distortionEnabled ? 'ON' : 'OFF');
       if (distortionNode) {
-        distortionNode.curve = distortionEnabled ? createDistortionCurve(600) : null;
+        distortionNode.curve = distortionEnabled ? createDistortionCurve(500) : null;
       }
+      setStatus('Fight Distortion ' + (distortionEnabled ? 'ON' : 'OFF'));
     }
 
     function toggleBuzz() {
       ensureAudioContext();
       const btn = document.getElementById('buzzBtn');
-
       if (!buzzActive) {
         buzzOsc = audioCtx.createOscillator();
         buzzGain = audioCtx.createGain();
         buzzOsc.type = 'sawtooth';
         buzzOsc.frequency.setValueAtTime(140, audioCtx.currentTime);
         buzzGain.gain.setValueAtTime(1.0, audioCtx.currentTime);
-
         buzzOsc.connect(buzzGain);
         buzzGain.connect(audioCtx.destination);
         buzzOsc.start();
-
         buzzActive = true;
         btn.innerText = 'STOP HEAVY BUZZ NOISE';
-        setStatus('Heavy Buzz Noise Active');
+        setStatus('Heavy Buzz ON');
       } else {
-        if (buzzOsc) {
-          buzzOsc.stop();
-          buzzOsc.disconnect();
-          buzzOsc = null;
-        }
-        if (buzzGain) {
-          buzzGain.disconnect();
-          buzzGain = null;
-        }
+        if (buzzOsc) { buzzOsc.stop(); buzzOsc.disconnect(); buzzOsc = null; }
+        if (buzzGain) { buzzGain.disconnect(); buzzGain = null; }
         buzzActive = false;
-        btn.innerText = 'START HEAVY BUZZ NOISE';
-        setStatus('Buzz Noise Stopped');
+        btn.innerText = 'HEAVY BUZZ NOISE';
+        setStatus('Heavy Buzz OFF');
       }
     }
 
     function toggleWhiteNoise() {
       ensureAudioContext();
       const btn = document.getElementById('whiteBtn');
-
       if (!whiteActive) {
         const bufferSize = 2 * audioCtx.sampleRate;
         const noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
         const output = noiseBuffer.getChannelData(0);
-        for (let i = 0; i < bufferSize; i++) {
-          output[i] = Math.random() * 2 - 1;
-        }
+        for (let i = 0; i < bufferSize; i++) output[i] = Math.random() * 2 - 1;
 
         whiteNode = audioCtx.createBufferSource();
         whiteNode.buffer = noiseBuffer;
         whiteNode.loop = true;
 
         whiteGain = audioCtx.createGain();
-        whiteGain.gain.setValueAtTime(0.9, audioCtx.currentTime);
+        whiteGain.gain.setValueAtTime(1.0, audioCtx.currentTime);
 
         whiteNode.connect(whiteGain);
         whiteGain.connect(audioCtx.destination);
         whiteNode.start();
-
         whiteActive = true;
         btn.innerText = 'STOP STATIC WHITE NOISE';
-        setStatus('Static White Noise Active');
+        setStatus('Static White Noise ON');
       } else {
-        if (whiteNode) {
-          whiteNode.stop();
-          whiteNode.disconnect();
-          whiteNode = null;
-        }
-        if (whiteGain) {
-          whiteGain.disconnect();
-          whiteGain = null;
-        }
+        if (whiteNode) { whiteNode.stop(); whiteNode.disconnect(); whiteNode = null; }
+        if (whiteGain) { whiteGain.disconnect(); whiteGain = null; }
         whiteActive = false;
-        btn.innerText = 'START STATIC WHITE NOISE';
-        setStatus('White Noise Stopped');
+        btn.innerText = 'STATIC WHITE NOISE';
+        setStatus('Static White Noise OFF');
       }
     }
   </script>
